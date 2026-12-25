@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' ws://localhost:* https://storage.googleapis.com/mediapipe-models/"
+    />
+    <meta name="theme-color" content="#1a1266" />
+    <title>Moldura</title>
+    <meta name="description" content="Faça uma moldura com as mãos e veja efeitos visuais dentro dela, ao vivo pela webcam." />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body data-mode="intro">
+    <canvas id="stage" aria-label="Imagem da câmera com o efeito aplicado entre as mãos" role="img"></canvas>
+    <canvas id="overlay" aria-hidden="true"></canvas>
+    <video id="video" playsinline muted hidden></video>
+
+    <main id="intro">
+      <h1>Faça uma moldura com as mãos</h1>
+      <p>
+        Junte indicadores e dedões de frente para a câmera. O que estiver entre eles ganha um efeito, e a quantidade
+        de outros dedos levantados escolhe qual.
+      </p>
+      <button id="start" type="button">Ligar câmera</button>
+      <p id="error" role="alert" hidden></p>
+      <p class="note">O vídeo é processado no seu navegador e não sai do computador.</p>
+    </main>
+
+    <div id="tools" role="toolbar" aria-label="Câmera">
+      <button id="photo" type="button" aria-keyshortcuts="S">Salvar foto</button>
+      <button id="record" type="button" aria-label="Gravar vídeo" aria-keyshortcuts="R" aria-pressed="false">Gravar vídeo</button>
+      <button id="camera" type="button" hidden>Trocar câmera</button>
+      <button id="fullscreen" type="button" aria-keyshortcuts="F">Tela cheia</button>
+    </div>
+
+    <div id="bottom">
+      <p id="hint" aria-hidden="true"></p>
+      <p id="status" class="unseen" role="status"></p>
+      <div id="dock" role="group" aria-label="Efeitos por dedos levantados"></div>
+    </div>
+    <noscript>Este projeto precisa de JavaScript para acessar a câmera.</noscript>
+  </body>
+</html>
